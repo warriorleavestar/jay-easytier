@@ -334,7 +334,9 @@ thunk-rs = { git = "https://github.com/easytier/thunk.git", default-features = f
 
 [target.'cfg(windows)'.build-dependencies]
 reqwest = { version = "0.12.12", features = ["blocking"] }
-zip = "4.0.0"
+# Jay: zip 9 (RUSTSEC-2026-0545, -0548 in 4.x). Only unpacks the protoc download (deflate), which
+# Jay's CI never needs because it installs a pinned protoc first; no AES, bzip2 or zstd.
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
 
 
 [dev-dependencies]

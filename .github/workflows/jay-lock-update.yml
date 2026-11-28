@@ -37,18 +37,23 @@ jobs:
           # zip's requirement changed in easytier/Cargo.toml; resolving picks it up.
           cargo update -p zip 2>&1 | tee update.txt
           cargo update -p cookie -p quinn-proto -p quinn-udp -p url 2>&1 | tee -a update.txt
+          # url stayed at 2.5.4 above: say why.
+          cargo update -p url --precise 2.5.9 --dry-run 2>&1 | tee -a update.txt || true
+          cargo tree -i url --depth 1 -e normal,build 2>&1 | tee -a update.txt || true
+          cargo tree -i idna 2>&1 | tee -a update.txt || true
           diff -u Cargo.lock.before Cargo.lock > lock.diff || true
 
       - name: Reachability in Jay's build
         run: |
+          cargo fetch --locked -q
           for t in x86_64-pc-windows-msvc i686-pc-windows-msvc aarch64-pc-windows-msvc x86_64-apple-darwin aarch64-apple-darwin x86_64-unknown-linux-musl aarch64-unknown-linux-musl; do
             for c in cookie quinn-proto quinn-udp url zip hickory-proto@0.25.2 hickory-resolver@0.25.2 hickory-client hickory-server; do
               echo "== $t $c"
-              cargo tree -p easytier --no-default-features --features "$JAY_FEATURES" -e normal,build --target "$t" -i "$c" --depth 2 2>&1 | head -8 || true
+              cargo tree -p easytier --no-default-features --features "$JAY_FEATURES" -e normal,build --target "$t" -i "$c" --depth 2 2>/dev/null || echo "  (not in this build)"
             done
           done > reach.txt
           # With magic-dns on (upstream default), which hickory 0.25 features are enabled.
-          cargo tree -p easytier --features magic-dns -e features -i hickory-proto@0.25.2 --target x86_64-unknown-linux-gnu 2>&1 | head -60 > magic-dns-features.txt || true
+          cargo tree -p easytier --features magic-dns -e features -i hickory-proto@0.25.2 --target x86_64-unknown-linux-gnu --depth 1 > magic-dns-features.txt 2>&1 || true
 
       - name: Audit
         run: |

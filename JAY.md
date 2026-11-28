@@ -71,6 +71,11 @@ are only taken when Jay needs them. Watch the EasyTier repo's releases and the R
   (not in Jay's build) stays on hickory 0.25, through the renamed `hickory-proto-v25` and
   `hickory-resolver-v25` packages, because hickory-client has no 0.26 release yet. On the next rebase,
   move magic-dns to 0.26 too if upstream has, and drop the renamed packages.
+- **jay-v2.6.4-5** (2026-11-28). zip 9 for the Windows build script (RUSTSEC-2026-0545, -0548; drops
+  bzip2, liblzma and pbkdf2 from the lockfile), cookie 0.18.3, quinn-proto 0.11.19, quinn-udp 0.5.16,
+  url 2.5.9 with idna 1.1.0 (RUSTSEC-2026-0592). Six new hickory-proto 0.25.2 DNSSEC advisories have
+  no fixed 0.25 release; they are in code that only a dnssec-* feature compiles, which nothing enables,
+  and 0.25.2 is only reachable through magic-dns (see `.cargo/audit.toml`).
 
 ## Updating to a new upstream version
 

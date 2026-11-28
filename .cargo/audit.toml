@@ -24,10 +24,6 @@ ignore = [
     "RUSTSEC-2026-0479", # openssl
     "RUSTSEC-2025-0132", # maxminddb
     "RUSTSEC-2026-0235", # rkyv
-    "RUSTSEC-2026-0367", # zip
-    "RUSTSEC-2026-0368", # zip
-    "RUSTSEC-2026-0369", # zip
-    "RUSTSEC-2026-0429", # zip
     "RUSTSEC-2026-0383", # webpki-root-certs
     "RUSTSEC-2026-0387", # crypto-bigint
     "RUSTSEC-2026-0459", # libsqlite3-sys
@@ -61,6 +57,16 @@ ignore = [
     "RUSTSEC-2026-0514", # hickory-resolver <0.26.2: with DNSSEC validation enabled, lookup() and
                          # lookup_ip() returned bogus records as Ok. Only with validation on; plain
                          # lookups are unchanged. Fixed in 0.26.2.
+    # The six below have no fixed 0.25 release (checked for jay-v2.6.4-5). All are in hickory-proto's
+    # DNSSEC proof checks (dnssec module), which is only compiled with a dnssec-* feature; with magic-dns
+    # on, `cargo tree -e features -i hickory-proto@0.25.2` shows only default, futures-io, serde, std,
+    # text-parsing and tokio. So the flawed code is in neither Jay's build nor upstream's default one.
+    "RUSTSEC-2026-0530", # parent-side NSEC at a zone cut accepted as proof of nonexistence
+    "RUSTSEC-2026-0531", # child-side NSEC/NSEC3 accepted as proof of no DS record
+    "RUSTSEC-2026-0532", # parent-side NSEC3 at a zone cut accepted as proof of nonexistence
+    "RUSTSEC-2026-0549", # NSEC3 NODATA at a zone apex accepted without a matching record
+    "RUSTSEC-2026-0550", # unsigned NSEC/NSEC3 used in a nonexistence proof
+    "RUSTSEC-2026-0551", # records of another DNS class marked secure without validation
 
     # --- In the build, reviewed, not reachable ---
     # quick-xml: only through plist in service-manager, which reads launchd plists when installing a

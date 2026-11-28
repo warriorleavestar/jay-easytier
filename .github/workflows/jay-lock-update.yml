@@ -37,8 +37,8 @@ jobs:
           # zip's requirement changed in easytier/Cargo.toml; resolving picks it up.
           cargo update -p zip 2>&1 | tee update.txt
           cargo update -p cookie -p quinn-proto -p quinn-udp -p url 2>&1 | tee -a update.txt
-          # url stayed at 2.5.4 above: say why.
-          cargo update -p url --precise 2.5.9 --dry-run 2>&1 | tee -a update.txt || true
+          # -p url alone keeps idna 1.0, which url 2.5.9 needs at 1.1; --precise lets it move.
+          cargo update -p url --precise 2.5.9 2>&1 | tee -a update.txt
           cargo tree -i url --depth 1 -e normal,build 2>&1 | tee -a update.txt || true
           cargo tree -i idna 2>&1 | tee -a update.txt || true
           diff -u Cargo.lock.before Cargo.lock > lock.diff || true
